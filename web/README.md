@@ -25,7 +25,7 @@ docker compose exec ollama ollama pull qwen2.5:1.5b
 docker compose exec ollama ollama pull bge-m3
 ```
 
-Откройте http://localhost:8000. При необходимости порт можно изменить переменной `WEB_PORT` (например,
+Откройте http://localhost:8005. При необходимости публичный порт можно изменить переменной `WEB_PORT` (например,
 `WEB_PORT=8080 docker compose up --build -d`). Данные приложения и документы базы знаний хранятся в локальных
 папках `data/` и `база_знаний/`; модели Ollama — в Docker-томе `ollama_models`. Приложение применяет миграции и
 переносит прежние данные при запуске.
