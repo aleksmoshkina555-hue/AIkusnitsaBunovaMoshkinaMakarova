@@ -8,6 +8,7 @@ services:
       - "${WEB_PORT:-8005}:8000"
     environment:
       WEB_ALLOWED_HOSTS: "${WEB_ALLOWED_HOSTS:-localhost,127.0.0.1}"
+      WEB_TRUSTED_ORIGINS: "${WEB_TRUSTED_ORIGINS:-}"
       WEB_TIME_ZONE: "${WEB_TIME_ZONE:-Europe/Moscow}"
       LLM_BASE_URL: "http://ollama:11434/v1"
     volumes:

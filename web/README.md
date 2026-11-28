@@ -34,6 +34,17 @@ docker compose exec ollama ollama pull bge-m3
 например `WEB_ALLOWED_HOSTS=localhost,192.168.1.10`. Не публикуйте приложение в интернете без HTTPS и настройки
 защиты обратного прокси.
 
+Если используете HTTPS-туннель, добавьте его точный домен в `WEB_ALLOWED_HOSTS` и HTTPS-origin в
+`WEB_TRUSTED_ORIGINS`, затем пересоздайте веб-контейнер. Например, в PowerShell:
+
+```powershell
+$env:WEB_ALLOWED_HOSTS = "localhost,127.0.0.1,ваш-домен.example"
+$env:WEB_TRUSTED_ORIGINS = "https://ваш-домен.example"
+docker compose up -d --force-recreate web
+```
+
+Не используйте `*` для публичного сервиса.
+
 ## Доступ с других компьютеров сети
 
 По умолчанию сервер доступен только на этом компьютере. Для сети (на компьютере-сервере):
