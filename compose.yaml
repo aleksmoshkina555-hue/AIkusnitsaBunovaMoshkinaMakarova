@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    environment:
+      WEB_ALLOWED_HOSTS: "${WEB_ALLOWED_HOSTS:-localhost,127.0.0.1}"
+      WEB_TIME_ZONE: "${WEB_TIME_ZONE:-Europe/Moscow}"
+      LLM_BASE_URL: "http://ollama:11434/v1"
+    volumes:
+      - ./data:/app/data
+      - ./база_знаний:/app/база_знаний
+
+  ollama:
+    image: ollama/ollama
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  ollama_models:
