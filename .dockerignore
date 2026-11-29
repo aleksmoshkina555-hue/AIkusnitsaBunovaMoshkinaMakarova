@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.venv
+venv
+__pycache__
+*.py[cod]
+*.sqlite3
+*.log
+data/
+входящие/
+web/frontend/node_modules/
+web/frontend/dist/
